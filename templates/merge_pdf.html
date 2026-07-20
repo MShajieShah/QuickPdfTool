@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tool-hero">
+  <div class="container narrow">
+    {% include "partials/breadcrumbs.html" %}
+    <p class="eyebrow">{{ category or 'Organize PDF' }}</p>
+    <h1>{{ h1 or 'Merge PDF files online' }}</h1>
+    <p>{{ intro or 'Choose two or more PDFs, drag to reorder them, and download one combined document.' }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    {% if error %}
+      <div class="alert" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form id="merge-form" class="upload-card" action="/merge-pdf" method="post" enctype="multipart/form-data">
+      <label id="drop-zone" class="drop-zone" for="file-input">
+        <span class="upload-icon" aria-hidden="true">PDF</span>
+        <strong>Drop PDF files here</strong>
+        <small>or click to browse. Upload 2-25 PDFs, up to 50 MB each.</small>
+      </label>
+      <input id="file-input" class="visually-hidden" type="file" name="files" accept="application/pdf,.pdf" multiple required>
+
+      <div class="upload-toolbar">
+        <p id="file-count">No files selected.</p>
+        <button class="text-button" type="button" id="clear-files">Clear</button>
+      </div>
+
+      <ol id="file-list" class="selected-files" aria-live="polite"></ol>
+
+      <div class="form-actions">
+        <button id="submit-button" class="button primary" type="submit" disabled>Merge PDFs</button>
+        <p id="status-message" class="status-message" role="status"></p>
+      </div>
+    </form>
+
+    <div class="info-grid">
+      <article>
+        <h2>Private temporary storage</h2>
+        <p>Uploads are stored in a randomized temporary job folder for processing, then removed after download or cleanup.</p>
+      </article>
+      <article>
+        <h2>Validated PDFs only</h2>
+        <p>The server checks file extensions, upload metadata, size limits, and PDF headers before merging.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% include "partials/howto.html" %}
+{% include "partials/tool_seo_content.html" %}
+{% include "partials/related_tools.html" %}
+{% include "partials/faq.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('assets', path='js/merge.js') }}" defer></script>
+{% endblock %}

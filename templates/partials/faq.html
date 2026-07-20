@@ -1,0 +1,18 @@
+{% if faqs %}
+<section class="faq-section" aria-labelledby="{{ faq_heading_id | default('faq-heading') }}">
+  <div class="{{ faq_container_class | default('container narrow') }}">
+    <div class="section-heading {{ 'center' if faq_centered else '' }}">
+      <h2 id="{{ faq_heading_id | default('faq-heading') }}">{{ faq_title | default('Frequently asked questions') }}</h2>
+      {% if faq_intro %}<p>{{ faq_intro }}</p>{% endif %}
+    </div>
+    <div class="faq-list">
+      {% for item in faqs %}
+      <details class="faq-item">
+        <summary>{{ item.question }}</summary>
+        <p>{{ item.answer }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

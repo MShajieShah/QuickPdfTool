@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+pypdf
+reportlab
+httpx
+pytest
+PyMuPDF
+Pillow
+img2pdf
+python-docx
+ocrmypdf

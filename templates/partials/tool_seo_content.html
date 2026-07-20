@@ -1,0 +1,18 @@
+{% if intro or use_cases %}
+<section class="seo-content-section">
+  <div class="container narrow">
+    {% if intro %}
+    <h2>About this tool</h2>
+    <p>{{ intro }}</p>
+    {% endif %}
+    {% if use_cases %}
+    <h3>Popular use cases</h3>
+    <ul class="use-case-list">
+      {% for case in use_cases %}
+      <li>{{ case }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

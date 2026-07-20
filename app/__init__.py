@@ -1,0 +1,1 @@
+"""QuickPDFTool application package."""

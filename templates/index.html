@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="home-hero">
+  <div class="container hero-center">
+    <h1>{{ h1 }}</h1>
+    <p class="hero-copy">{{ hero_copy }}</p>
+    <div class="hero-actions">
+      <a class="button primary" href="/merge-pdf">Start with Merge PDF</a>
+      <a class="button secondary" href="#tools">Explore all tools</a>
+    </div>
+  </div>
+</section>
+
+<section class="popular-tools section" aria-labelledby="popular-heading">
+  <div class="container">
+    <div class="section-heading center">
+      <p class="eyebrow">Most used</p>
+      <h2 id="popular-heading">Popular PDF tools</h2>
+      <p>Jump into the workflows people use most for everyday documents.</p>
+    </div>
+    <div class="popular-grid">
+      {% for tool in popular_tools %}
+      <a class="popular-card" href="/{{ tool.slug }}">
+        {% with icon=tool.icon %}{% include "partials/tool_icon.html" %}{% endwith %}
+        <strong>{{ tool.name }}</strong>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="tools" class="tools-showcase">
+  <div class="container">
+    <nav class="tool-filters" aria-label="Filter tools by category">
+      <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+      {% for category in tool_categories %}
+      <button type="button" class="filter-chip" data-filter="{{ category.slug }}">{{ category.name }}</button>
+      {% endfor %}
+    </nav>
+
+    {% for category in tool_categories %}
+    <section class="tool-category" id="cat-{{ category.slug }}" data-category="{{ category.slug }}" aria-labelledby="heading-{{ category.slug }}">
+      <div class="category-heading">
+        <h2 id="heading-{{ category.slug }}">{{ category.name }}</h2>
+        <p>{{ category.description }}</p>
+      </div>
+
+      <div class="tools-grid" aria-label="{{ category.name }} tools">
+        {% for tool in category.tools %}
+          {% if tool.is_built %}
+          <a class="tool-tile is-live" href="/{{ tool.slug }}" data-category="{{ category.slug }}">
+          {% else %}
+          <div class="tool-tile is-soon" aria-disabled="true" data-category="{{ category.slug }}">
+          {% endif %}
+            {% with icon=tool.icon %}{% include "partials/tool_icon.html" %}{% endwith %}
+            <span class="tool-content">
+              <strong>{{ tool.name }}</strong>
+              <small>{{ tool.summary }}</small>
+            </span>
+          {% if tool.is_built %}
+          </a>
+          {% else %}
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section howto-home" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section-heading center">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-heading">Three steps to finish any PDF task</h2>
+    </div>
+    <ol class="howto-steps home-steps">
+      {% for step in steps %}
+      <li>
+        <span class="step-index">{{ loop.index }}</span>
+        <p>{{ step }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section why-section" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-heading center">
+      <p class="eyebrow">Why choose us</p>
+      <h2 id="why-heading">Built for speed, privacy, and everyday PDF work</h2>
+    </div>
+    <div class="why-grid">
+      {% for item in why_items %}
+      <article class="why-card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section work-section">
+  <div class="container">
+    <div class="section-heading center">
+      <h2>Work your way</h2>
+      <p>Simple workflows for daily document jobs — fast, private, and ready to grow.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-art art-peach"></div>
+        <h3>Fast browser uploads</h3>
+        <p>Drag PDFs into the tool, arrange the order, and process them without a heavy frontend app.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-art art-blue"></div>
+        <h3>Temporary private jobs</h3>
+        <p>Every request gets a random job folder and cleanup removes old uploaded files automatically.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-art art-purple"></div>
+        <h3>Built for business</h3>
+        <p>Server-rendered pages and lightweight assets keep the product practical from day one.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seo-home-block section" aria-labelledby="seo-home-heading">
+  <div class="container narrow">
+    <h2 id="seo-home-heading">{{ seo_block.title }}</h2>
+    {% for paragraph in seo_block.paragraphs %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% with faq_container_class='container narrow', faq_centered=true, faq_title='PDF tools FAQ', faq_intro='Quick answers about using free online PDF tools on this site.' %}
+{% include "partials/faq.html" %}
+{% endwith %}
+
+<section class="premium-band">
+  <div class="container premium-card">
+    <div>
+      <p class="eyebrow">Get more done</p>
+      <h2>All your PDF tools in one place</h2>
+      <p>Merge, organize, convert, edit, and secure documents without switching apps.</p>
+      <a class="button primary" href="/merge-pdf">Start with Merge PDF</a>
+    </div>
+    <div class="document-stack" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<section class="trusted-section">
+  <div class="container">
+    <h2>The PDF software trusted for everyday document work</h2>
+    <p>Enjoy all the tools you need to work efficiently with your digital documents while keeping your data safe and secure.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('assets', path='js/home.js') }}" defer></script>
+{% endblock %}

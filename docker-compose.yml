@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    container_name: pdf-tools-saas
+    ports:
+      - "8000:8000"
+    volumes:
+      - tmp_uploads:/app/tmp_uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=5).read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  tmp_uploads:

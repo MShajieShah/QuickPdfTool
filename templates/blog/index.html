@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tool-hero">
+  <div class="container narrow">
+    <p class="eyebrow">Guides</p>
+    <h1>{{ h1 }}</h1>
+    <p>{{ intro }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="blog-list">
+      {% for post in posts %}
+      <article class="blog-card">
+        <p class="blog-date">{{ post.date }}</p>
+        <h2><a href="/blog/{{ post.slug }}">{{ post.title }}</a></h2>
+        <p>{{ post.description }}</p>
+        <a class="text-button" href="/blog/{{ post.slug }}">Read guide</a>
+      </article>
+      {% else %}
+      <p>No blog posts yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

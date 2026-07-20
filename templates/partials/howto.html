@@ -1,0 +1,17 @@
+{% if steps %}
+<section class="howto-section" aria-labelledby="{{ howto_heading_id | default('howto-heading') }}">
+  <div class="{{ howto_container_class | default('container narrow') }}">
+    <div class="section-heading {{ 'center' if howto_centered else '' }}">
+      <h2 id="{{ howto_heading_id | default('howto-heading') }}">{{ howto_title | default('How to use this tool') }}</h2>
+    </div>
+    <ol class="howto-steps">
+      {% for step in steps %}
+      <li>
+        <span class="step-index">{{ loop.index }}</span>
+        <p>{{ step }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}

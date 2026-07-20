@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tool-hero">
+  <div class="container narrow">
+    {% include "partials/breadcrumbs.html" %}
+    <p class="eyebrow">Tool category</p>
+    <h1>{{ h1 }}</h1>
+    <p>{{ intro }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="tools-grid hub-tools-grid" aria-label="{{ h1 }}">
+      {% for tool in hub.tools %}
+      <a class="tool-tile is-live" href="/{{ tool.slug }}">
+        {% with icon=tool.icon %}{% include "partials/tool_icon.html" %}{% endwith %}
+        <span class="tool-content">
+          <strong>{{ tool.name }}</strong>
+          <small>{{ tool.summary }}</small>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "partials/related_tools.html" %}
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block head %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs" type="module"></script>
+{% endblock %}
+
+{% block content %}
+<section class="tool-hero">
+  <div class="container narrow">
+    {% include "partials/breadcrumbs.html" %}
+    <p class="eyebrow">{{ category or 'Edit PDF' }}</p>
+    <h1>{{ h1 or 'Edit PDF online' }}</h1>
+    <p>{{ intro or 'Upload a PDF and edit detectable text directly on the page. Changes are applied when you export.' }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container editor-workspace">
+    <div class="editor-toolbar">
+      <label class="button secondary file-button">
+        Open PDF
+        <input id="editor-file" type="file" accept="application/pdf,.pdf">
+      </label>
+      <button class="button secondary" type="button" id="prev-page">Previous</button>
+      <label class="page-control">
+        Page
+        <input id="editor-page" type="number" min="1" value="1">
+        <span id="page-total">/ 0</span>
+      </label>
+      <button class="button secondary" type="button" id="next-page">Next</button>
+      <button class="button secondary" type="button" data-op="rotate_page">Rotate</button>
+      <button class="button secondary danger" type="button" data-op="delete_page">Delete Page</button>
+      <button class="button secondary" type="button" id="bold-toggle">Bold</button>
+      <button class="button secondary" type="button" id="add-text-mode">Add Text</button>
+      <form id="editor-form">
+        <input id="editor-operations" type="hidden" name="operations" value="[]">
+        <button id="editor-export" class="button primary" type="submit" disabled>Export Edited PDF</button>
+      </form>
+    </div>
+
+    <section class="editor-preview">
+      <div id="editor-page-wrap" class="editor-page-wrap">
+        <canvas id="editor-canvas"></canvas>
+        <div id="editor-text-layer" class="editor-text-layer" aria-label="Editable PDF text layer"></div>
+      </div>
+      <div class="editor-bottom">
+        <p id="editor-status" class="status-message">Open a PDF to start. Editable text boxes will appear over the page.</p>
+        <ol id="operation-list" class="operation-list"></ol>
+      </div>
+    </section>
+  </div>
+</section>
+
+{% include "partials/howto.html" %}
+{% include "partials/tool_seo_content.html" %}
+{% include "partials/related_tools.html" %}
+{% include "partials/faq.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('assets', path='js/editor.js') }}?v=4" type="module"></script>
+{% endblock %}

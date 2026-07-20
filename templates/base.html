@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | {{ app_name }}</title>
+    <meta name="description" content="{{ description }}">
+    {% if canonical_url %}
+    {% include "partials/seo_head.html" %}
+    {% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('assets', path='css/styles.css') }}">
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">♥</span>
+          <span class="brand-text">{{ app_name }}</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+          Menu
+        </button>
+        <div id="primary-nav" class="nav-panels" data-nav-panels>
+          <div class="nav-links">
+            <a class="nav-link" href="/merge-pdf">Merge PDF</a>
+            <a class="nav-link" href="/split-pdf">Split PDF</a>
+            <a class="nav-link" href="/compress-pdf">Compress PDF</a>
+
+            <div class="nav-dropdown">
+              <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+                Convert PDF <span class="nav-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="nav-dropdown-menu nav-dropdown-wide" role="menu">
+                {% for category in get_tool_categories() %}
+                  {% if category.slug == 'convert-pdf' %}
+                    {% for tool in category.tools %}
+                    <a role="menuitem" href="/{{ tool.slug }}">{{ tool.name }}</a>
+                    {% endfor %}
+                  {% endif %}
+                {% endfor %}
+                <a role="menuitem" class="nav-menu-footer" href="/convert-pdf">View all convert tools</a>
+              </div>
+            </div>
+
+            <div class="nav-dropdown">
+              <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+                All PDF Tools <span class="nav-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="nav-dropdown-menu nav-dropdown-mega" role="menu">
+                <a role="menuitem" href="/organize-pdf">Organize PDF</a>
+                <a role="menuitem" href="/optimize-pdf">Compress &amp; Optimize</a>
+                <a role="menuitem" href="/convert-pdf">Convert PDF</a>
+                <a role="menuitem" href="/edit-pdf-tools">Edit PDF</a>
+                <a role="menuitem" href="/pdf-security">PDF Security</a>
+                <a role="menuitem" href="/ocr-tools">OCR &amp; AI</a>
+                <a role="menuitem" class="nav-menu-footer" href="/#tools">See every tool</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid mega-footer">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">♥</span>
+            <span class="brand-text">{{ app_name }}</span>
+          </a>
+          <p>Free online PDF tools for merging, converting, editing, compressing, and securing documents.</p>
+        </div>
+        <div class="footer-columns footer-tool-columns">
+          {% for category in get_tool_categories() %}
+          <div>
+            <strong>{{ category.name }}</strong>
+            {% for tool in category.tools %}
+            <a href="/{{ tool.slug }}">{{ tool.name }}</a>
+            {% endfor %}
+          </div>
+          {% endfor %}
+          <div>
+            <strong>Company</strong>
+            <a href="/blog">Blog</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms-of-service">Terms of Service</a>
+            <a href="/sitemap.xml">Sitemap</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; {{ app_name }}. Fast PDF tools for everyday document work.</p>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('assets', path='js/site.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

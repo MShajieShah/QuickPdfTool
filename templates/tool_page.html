@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tool-hero">
+  <div class="container narrow">
+    {% include "partials/breadcrumbs.html" %}
+    <p class="eyebrow">{{ category or tool.category }}</p>
+    <h1>{{ h1 or tool.title }}</h1>
+    <p>{{ intro or tool.description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <form class="upload-card tool-form" action="/{{ tool_slug }}" method="post" enctype="multipart/form-data">
+      {% if tool.get("needs_file", True) %}
+      <label class="drop-zone compact" for="file-input">
+        <span class="upload-icon" aria-hidden="true">PDF</span>
+        <strong>Choose file{{ 's' if tool.get('multiple') else '' }}</strong>
+        <small>Files are processed in a temporary job folder and removed after download.</small>
+      </label>
+      <input
+        id="file-input"
+        class="visually-hidden"
+        type="file"
+        name="files"
+        accept="{{ tool.get('accept', 'application/pdf,.pdf') }}"
+        {% if tool.get("multiple") %}multiple{% endif %}
+        required
+      >
+      {% endif %}
+
+      {% for field in tool.fields %}
+      <label class="field">
+        <span>{{ field.label }}</span>
+        {% if field.get("textarea") %}
+        <textarea name="{{ field.name }}" placeholder="{{ field.placeholder }}" {% if field.required %}required{% endif %}></textarea>
+        {% else %}
+        <input name="{{ field.name }}" type="text" placeholder="{{ field.placeholder }}" {% if field.required %}required{% endif %}>
+        {% endif %}
+      </label>
+      {% endfor %}
+
+      <button class="button primary" type="submit">Process and Download</button>
+    </form>
+
+    <div class="info-grid">
+      <article>
+        <h2>Temporary processing</h2>
+        <p>Each request uses a randomized folder under temporary uploads and cleanup removes old files automatically.</p>
+      </article>
+      <article>
+        <h2>Practical limits</h2>
+        <p>Some advanced tools depend on Docker system packages such as Ghostscript, LibreOffice, Tesseract, or OCRmyPDF.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% include "partials/howto.html" %}
+{% include "partials/tool_seo_content.html" %}
+{% include "partials/related_tools.html" %}
+{% with faq_centered=false %}
+{% include "partials/faq.html" %}
+{% endwith %}
+{% endblock %}

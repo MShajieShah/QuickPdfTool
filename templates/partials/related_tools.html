@@ -1,0 +1,21 @@
+{% if related_tools %}
+<section class="related-tools" aria-labelledby="related-tools-heading">
+  <div class="container narrow">
+    <div class="section-heading">
+      <h2 id="related-tools-heading">Related PDF tools</h2>
+      <p>Continue with these workflows after you finish this task.</p>
+    </div>
+    <div class="related-grid">
+      {% for tool in related_tools %}
+      <a class="related-card" href="/{{ tool.slug }}">
+        {% with icon=tool.icon %}{% include "partials/tool_icon.html" %}{% endwith %}
+        <span>
+          <strong>{{ tool.name }}</strong>
+          <small>{{ tool.summary }}</small>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

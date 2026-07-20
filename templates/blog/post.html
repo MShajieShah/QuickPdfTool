@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="tool-hero">
+  <div class="container narrow">
+    {% include "partials/breadcrumbs.html" %}
+    <p class="eyebrow">{{ post.date }}</p>
+    <h1>{{ h1 }}</h1>
+    <p>{{ description }}</p>
+  </div>
+</article>
+
+<section class="section">
+  <div class="container narrow blog-prose">
+    {{ post.body_html | safe }}
+  </div>
+</section>
+
+{% include "partials/related_tools.html" %}
+{% endblock %}

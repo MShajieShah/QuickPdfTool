@@ -12,12 +12,12 @@
 
 <section class="section">
   <div class="container narrow">
-    <form class="upload-card tool-form" action="/{{ tool_slug }}" method="post" enctype="multipart/form-data">
+    <form class="upload-card tool-form" action="/{{ tool_slug }}" method="post" enctype="multipart/form-data" data-max-upload-mb="50">
       {% if tool.get("needs_file", True) %}
       <label class="drop-zone compact" for="file-input">
         <span class="upload-icon" aria-hidden="true">PDF</span>
         <strong>Choose file{{ 's' if tool.get('multiple') else '' }}</strong>
-        <small>Files are processed in a temporary job folder and removed after download.</small>
+        <small>Max 50 MB per file. Processed in a temporary folder and removed after download.</small>
       </label>
       <input
         id="file-input"
@@ -28,6 +28,7 @@
         {% if tool.get("multiple") %}multiple{% endif %}
         required
       >
+      <p id="upload-status" class="status-message" role="status" aria-live="polite"></p>
       {% endif %}
 
       {% for field in tool.fields %}

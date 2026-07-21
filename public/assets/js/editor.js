@@ -164,6 +164,8 @@ function updatePageControls() {
   nextPageButton.disabled = !pdfDocument || currentPage() >= total;
 }
 
+const maxFileBytes = 50 * 1024 * 1024;
+
 fileInput.addEventListener("change", async () => {
   pdfFile = fileInput.files[0];
   operations = [];
@@ -171,6 +173,14 @@ fileInput.addEventListener("change", async () => {
   exportButton.disabled = !pdfFile;
   if (!pdfFile) {
     setStatus("Upload a PDF to start editing.");
+    return;
+  }
+  if (pdfFile.size > maxFileBytes) {
+    const name = pdfFile.name;
+    pdfFile = null;
+    fileInput.value = "";
+    exportButton.disabled = true;
+    setStatus(`${name} is larger than the 50 MB limit.`, "error");
     return;
   }
 

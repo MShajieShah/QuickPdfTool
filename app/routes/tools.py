@@ -521,10 +521,16 @@ async def _save_upload(upload: UploadFile, job_dir: Path, allowed_extensions: se
     if suffix not in allowed_extensions:
         raise ValueError(f"{filename} must be one of: {', '.join(sorted(allowed_extensions))}.")
 
+    if upload.size is not None and upload.size > MAX_UPLOAD_BYTES:
+        await upload.close()
+        raise ValueError(f"{filename} is larger than the 50 MB limit.")
+
     data = await upload.read(MAX_UPLOAD_BYTES + 1)
     await upload.close()
     if len(data) > MAX_UPLOAD_BYTES:
         raise ValueError(f"{filename} is larger than the 50 MB limit.")
+    if not data:
+        raise ValueError(f"{filename} is empty.")
     target = job_dir / f"{index:03d}-{secrets.token_hex(12)}.{suffix}"
     target.write_bytes(data)
     return target

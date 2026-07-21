@@ -7,7 +7,7 @@ from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.config import APP_NAME, PUBLIC_DIR
+from app.config import APP_NAME, ON_VERCEL, PUBLIC_DIR
 from app.routes.blog import blog_paths, router as blog_router
 from app.routes.hubs import router as hubs_router
 from app.routes.merge import router as merge_router
@@ -59,7 +59,11 @@ def create_app() -> FastAPI:
         version="0.2.0",
         lifespan=lifespan,
     )
-    app.mount("/assets", StaticFiles(directory=str(PUBLIC_DIR / "assets")), name="assets")
+    # On Vercel, files under public/ are served from the CDN. Locally (and on
+    # Docker) mount them through FastAPI so /assets keeps working.
+    assets_dir = PUBLIC_DIR / "assets"
+    if assets_dir.is_dir() and not ON_VERCEL:
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
     app.include_router(merge_router)
     app.include_router(tools_router)
     app.include_router(hubs_router)

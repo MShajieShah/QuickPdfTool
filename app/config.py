@@ -1,10 +1,16 @@
+import os
 from pathlib import Path
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PUBLIC_DIR = BASE_DIR / "public"
 TEMPLATES_DIR = BASE_DIR / "templates"
-TMP_UPLOADS_DIR = BASE_DIR / "tmp_uploads"
+
+# Vercel serverless filesystem is read-only except /tmp.
+ON_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+TMP_UPLOADS_DIR = (
+    Path("/tmp/quickpdftool_uploads") if ON_VERCEL else BASE_DIR / "tmp_uploads"
+)
 
 APP_NAME = "QuickPDFTool"
 

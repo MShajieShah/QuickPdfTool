@@ -84,7 +84,6 @@ yarn-debug.log*
 yarn-error.log*
 
 # --- Local tooling ---
-.python-version
 .tool-versions
 .direnv/
 .local/
